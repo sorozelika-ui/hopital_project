@@ -6,6 +6,8 @@ services:
       context: ./back_hopital
       dockerfile: Dockerfile
     container_name: hopital_backend
+    volumes:
+      - ./back_hopital:/var/www/html
     env_file:
       - ./back_hopital/.env
     ports:
@@ -60,6 +62,24 @@ services:
       retries: 5
     networks:
       - hopital_network
+
+
+  # Interface graphique PostgreSQL
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: hopital_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@hopital.com
+      PGADMIN_DEFAULT_PASSWORD: Hopital_dev_2026
+    ports:
+      - "5050:80"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - hopital_network
+
 
 # Volumes persistants
 volumes:
