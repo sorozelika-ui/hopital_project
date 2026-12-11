@@ -6,9 +6,7 @@ use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
-     /**
-     * Afficher la liste des services.
-     *
+     
     public function index(Request $request)
     {
         $query = Service::query();
@@ -32,9 +30,7 @@ class ServiceController extends Controller
         ], 200);
     }
 
-    /**
-     * Créer un nouveau service.
-     */
+    
     public function store(Request $request)
     {
         $data = $request->validate([
